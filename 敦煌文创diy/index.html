@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>敦煌文创DIY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 页面1: 加载页 -->
+    <div id="page-loading" class="page active">
+        <div class="loading-content">
+            <img src="assets/images/loading-icon.png" alt="加载中" class="loading-icon">
+            <div class="loading-text">去云上 采一抹<br>敦煌风雅</div>
+        </div>
+    </div>
+
+    <!-- 页面2: 首页轮播 -->
+    <div id="page-home" class="page">
+        <div class="carousel-container">
+            <div class="carousel-wrapper" id="carouselWrapper">
+                <img src="assets/images/carousel-1.jpg" alt="轮播图1">
+                <img src="assets/images/carousel-2.jpg" alt="轮播图2">
+                <img src="assets/images/carousel-3.jpg" alt="轮播图3">
+                <img src="assets/images/carousel-4.jpg" alt="轮播图4">
+            </div>
+        </div>
+        <button class="btn-primary" onclick="goToThemeSelect()">DIY定制专属文创</button>
+    </div>
+
+    <!-- 页面3: 主题选择 -->
+    <div id="page-theme" class="page">
+        <button class="btn-back" onclick="goBack()">←</button>
+        <div class="theme-title">- 选择设计主题 开始DIY -</div>
+        <div class="theme-container">
+            <div class="theme-card" onclick="selectTheme('artifact')">
+                <img src="assets/images/theme-artifact.jpg" alt="文物主题">
+                <div class="theme-name">窟宝藏<br>岁月鎏金</div>
+            </div>
+            <div class="theme-card" onclick="selectTheme('pattern')">
+                <img src="assets/images/theme-pattern.jpg" alt="纹样主题">
+                <div class="theme-name">塑彩纹<br>净域生辉</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面4: 图案选择 -->
+    <div id="page-pattern" class="page">
+        <button class="btn-back" onclick="goBack()">←</button>
+        <div class="pattern-hint">滑动选择下方小图，点击大图开始创作</div>
+        <div class="pattern-preview" onclick="startDIY()">
+            <img id="patternPreviewImg" src="" alt="图案预览">
+            <div id="patternDesc" class="pattern-desc"></div>
+        </div>
+        <div class="pattern-list" id="patternList"></div>
+    </div>
+
+    <!-- 页面5: DIY编辑 -->
+    <div id="page-edit" class="page">
+        <div class="edit-header">
+            <button class="btn-back" onclick="goBack()">←</button>
+            <button class="btn-done" onclick="finishDIY()">完成</button>
+        </div>
+        <div class="edit-hint-top">单指滑动屏幕，可调整元素大小或位置</div>
+        <div class="canvas-container">
+            <canvas id="editCanvas"></canvas>
+            <div id="fragranceDesc" class="fragrance-desc"></div>
+        </div>
+        <div class="edit-hint-bottom">滑动选择元素，在上方方框编辑</div>
+        
+        <div class="edit-tabs">
+            <div class="tab active" onclick="switchTab('pattern')">选图案</div>
+            <div class="tab" id="colorTab" onclick="switchTab('color')">选底色</div>
+        </div>
+        
+        <div class="edit-content">
+            <div id="patternContent" class="tab-content active">
+                <div class="element-list" id="elementList"></div>
+            </div>
+            <div id="colorContent" class="tab-content">
+                <div class="color-list" id="colorList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面6: 成品展示 -->
+    <div id="page-result" class="page">
+        <button class="btn-back" onclick="goBack()">←</button>
+        <div class="result-container">
+            <canvas id="resultCanvas"></canvas>
+        </div>
+        <div class="save-hint">
+            <img src="assets/images/icon-fingerprint.png" alt="指纹" class="fingerprint-icon">
+            <span>长按保存图片</span>
+        </div>
+        <button class="btn-secondary" onclick="goToEdit()">再次编辑</button>
+        <button class="btn-primary" onclick="goToHome()">返回首页</button>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="assets/audio/bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

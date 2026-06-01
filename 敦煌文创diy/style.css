@@ -1,0 +1,490 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* 页面1: 加载页 */
+#page-loading {
+    background-image: url('assets/images/bg-loading.jpg');
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.loading-icon {
+    width: 80px;
+    height: 80px;
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 18px;
+    color: #8B4513;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* 页面2-6: 通用背景 */
+#page-home,
+#page-theme,
+#page-pattern,
+#page-edit,
+#page-result {
+    background-image: url('assets/images/bg-common.jpg');
+}
+
+/* 页面2: 首页轮播 */
+#page-home {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.carousel-container {
+    width: 90%;
+    max-width: 500px;
+    height: 60vh;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+}
+
+.carousel-wrapper {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+}
+
+.carousel-wrapper img {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 按钮样式 */
+.btn-primary,
+.btn-secondary {
+    padding: 15px 50px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A700 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #8B4513;
+    border: 2px solid #D4AF37;
+    margin-bottom: 15px;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: scale(0.95);
+}
+
+.btn-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* 页面3: 主题选择 */
+#page-theme {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px 40px;
+}
+
+.theme-title {
+    font-size: 24px;
+    color: #8B4513;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.theme-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.theme-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.theme-card:active {
+    transform: scale(0.98);
+}
+
+.theme-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.theme-name {
+    padding: 15px;
+    font-size: 18px;
+    color: #8B4513;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* 页面4: 图案选择 */
+#page-pattern {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px 20px;
+}
+
+.pattern-hint {
+    font-size: 16px;
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.pattern-preview {
+    width: 90%;
+    max-width: 400px;
+    height: 300px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.pattern-preview img {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+.pattern-desc {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #8B4513;
+}
+
+.pattern-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px;
+    width: 100%;
+}
+
+.pattern-list::-webkit-scrollbar {
+    display: none;
+}
+
+.pattern-item {
+    min-width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.pattern-item.active {
+    border-color: #D4AF37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.pattern-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 页面5: DIY编辑 */
+#page-edit {
+    flex-direction: column;
+    padding: 0;
+}
+
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.btn-done {
+    padding: 10px 25px;
+    background: #D4AF37;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.edit-hint-top,
+.edit-hint-bottom {
+    font-size: 14px;
+    color: #8B4513;
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.canvas-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#editCanvas {
+    max-width: 90%;
+    max-height: 90%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    touch-action: none;
+}
+
+/* 香调介绍文字 */
+.fragrance-desc {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-width: 250px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.fragrance-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8B4513;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 8px;
+}
+
+.fragrance-notes {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.8;
+}
+
+.fragrance-notes div {
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.fragrance-notes div:last-child {
+    margin-bottom: 0;
+}
+
+.edit-tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    color: #8B4513;
+    border-bottom: 3px solid #D4AF37;
+    font-weight: bold;
+}
+
+.edit-content {
+    height: 150px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.tab-content {
+    display: none;
+    height: 100%;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.element-list,
+.color-list {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    overflow-x: auto;
+    height: 100%;
+    align-items: center;
+}
+
+.element-list::-webkit-scrollbar,
+.color-list::-webkit-scrollbar {
+    display: none;
+}
+
+.element-item,
+.color-item {
+    min-width: 70px;
+    height: 70px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.element-item:active,
+.color-item:active {
+    transform: scale(0.95);
+}
+
+.color-item.active {
+    border-color: #D4AF37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.element-item img,
+.color-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 页面6: 成品展示 */
+#page-result {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px 40px;
+}
+
+.result-container {
+    width: 90%;
+    max-width: 500px;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+#resultCanvas {
+    width: 100%;
+    display: block;
+}
+
+.save-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    color: #8B4513;
+}
+
+.fingerprint-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.fingerprint-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
